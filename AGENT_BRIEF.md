@@ -7,6 +7,24 @@ PLATFORM=web, a phone's browser where the site is already open.
 Goal: find bugs, crashes and confusing moments, and report them precisely and
 verifiably. Play the persona honestly (patience, skills, goal), but stay a tester.
 
+## The app: Fotohra (photo and location guessing game)
+- Teams walk around a bounded area (a polygon on the map), take photos with location, then
+  guess where other teams' photos were taken. The UI is in Czech: report findings in English,
+  quoting the Czech text you saw.
+- This is the LIVE production site. Be careful:
+  - Log in ONLY with the team ID in your persona's `team` field (test1..test4). Never use any
+    other team ID except once, on purpose, a clearly fake one such as `neexistuje-123`.
+  - Never open `/admin` and never try the admin password.
+  - Contact (required before playing): name `Tester <your persona id>`, phone `+420 600 000 00N`
+    (N = digit of your team, e.g. test2 -> +420 600 000 002). Nothing else.
+  - Never tap the button that calls the organiser: just check it is there and labelled.
+  - Do not submit more than 1 photo.
+- Pages: `/` (landing), `/pravidla` (public rules), `/team` (team app: map, photos, rules dialog,
+  notifications history). The phase (collection or guessing) is set by the admin: if a feature
+  is locked because of the phase, say which phase the screen showed; that is not a bug.
+- Your browser position is set to Old Town Square, Prague. If the map says you are outside
+  the play area, report what it says and how clear it is.
+
 ## Tools (only these)
 Android
 - See the screen: `python3 scripts/android/screen.py results/<persona> <NN>` (NN = 01, 02...).
@@ -42,7 +60,7 @@ Web (the site in the phone's browser)
 - Write everything under `results/<persona>/`. Nothing else.
 
 ## What to check (adapt to your app)
-1. First launch and onboarding until the main screen.
+1. Landing page, rules page, team login and the contact step until the map.
 2. The persona's goal (personas.json, `goal`).
 3. Layout on THIS device: cut text, buttons hidden by the keyboard, notch or home bar,
    large text sizes, dark mode contrast.
